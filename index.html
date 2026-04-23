@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teknologi Metalurgi Ekstraksi – Fakultas Vokasi UNHAS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --accent: #e44003;
+            --accent-light: #ff6b35;
+            --accent-dim: #8a2600;
+            --accent-glow: rgba(228, 64, 3, .2);
+            --radius: 10px;
+            --transition: 0.35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0e0e0e;
+            --bg2: #161616;
+            --bg3: #1e1e1e;
+            --bg4: #252525;
+            --card: #1a1a1a;
+            --border: rgba(255, 255, 255, .08);
+            --border-acc: rgba(228, 64, 3, .3);
+            --text: #f0f0f0;
+            --text-sub: #aaaaaa;
+            --text-muted: #666;
+            --hdr-bg: rgba(14, 14, 14, .93);
+            --logo-bg: #252525;
+            --input-bg: #1e1e1e;
+            --sb: #8a2600;
+        }
+
+        [data-theme="light"] {
+            --bg: #f7f5f3;
+            --bg2: #eeebe8;
+            --bg3: #e4e0dc;
+            --bg4: #d9d4cd;
+            --card: #ffffff;
+            --border: rgba(0, 0, 0, .1);
+            --border-acc: rgba(228, 64, 3, .3);
+            --text: #1a1a1a;
+            --text-sub: #444;
+            --text-muted: #888;
+            --hdr-bg: rgba(247, 245, 243, .95);
+            --logo-bg: #e4e0dc;
+            --input-bg: #f0ede9;
+            --sb: #e44003;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background .3s, color .3s;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sb);
+            border-radius: 3px;
+        }
+
+        /* ---- UTILS ---- */
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: .55rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--text);
+        }
+
+        .acc-line {
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 4px;
+            margin: 1rem 0 2.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: .88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-acc {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-acc:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px var(--accent-glow);
+        }
+
+        .btn-out {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-out:hover {
+            background: var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s, transform .7s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- THEME TOGGLE ---- */
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--border-acc);
+            background: var(--bg3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .theme-btn:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            transform: rotate(20deg);
+        }
+
+        [data-theme="dark"] .i-sun {
+            display: block;
+        }
+
+        [data-theme="dark"] .i-moon {
+            display: none;
+        }
+
+        [data-theme="light"] .i-sun {
+            display: none;
+        }
+
+        [data-theme="light"] .i-moon {
+            display: block;
+        }
+
+        /* ---- HEADER ---- */
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--hdr-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: background .3s, box-shadow .3s;
+        }
+
+        #header.scrolled {
+            box-shadow: 0 4px 32px rgba(0, 0, 0, .18);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .85rem 0;
+            gap: 1.2rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            flex-shrink: 0;
+        }
+
+      .logo-box {
+    width: 50px;
+    height: 50px;
+    background: var(--logo-bg);
+    border: 2px solid var(--border-acc);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .58rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: center;
+    line-height: 1.3;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 4px;
+    transition: var(--transition);
+}
+
+.logo-box:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.logo-ph {
+    display: block;
+    padding: 3px;
+}
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .93rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .brand-sub2 {
+            font-size: .62rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: .05em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            position: relative;
+            transition: color var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active-link {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active-link::after {
+            transform: scaleX(1);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            display: none;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 1.2rem 0;
+        }
+
+        .mobile-nav.open {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: .75rem 0;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            border-bottom: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .mobile-nav a:hover {
+            color: var(--accent);
+            padding-left: .6rem;
+        }
+
+        .mob-theme-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 0 0;
+        }
+
+        .mob-theme-row span {
+            font-size: .8rem;
+            color: var(--text-muted);
+        }
+
+        /* ---- TICKER ---- */
+        .ticker-wrap {
+            background: var(--accent);
+            overflow: hidden;
+            position: relative;
+            padding: .65rem 0;
+        }
+
+        .ticker-wrap::before,
+        .ticker-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+            width: 80px;
+        }
+
+        .ticker-wrap::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .ticker-wrap::after {
+            right: 0;
+            background: linear-gradient(-90deg, var(--accent), transparent);
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickMove 42s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: 0 2.2rem;
+            font-size: .76rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            letter-spacing: .02em;
+        }
+
+        .ticker-dot {
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, .45);
+            border-radius: 50%;
+        }
+
+        @keyframes tickMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ---- HERO ---- */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        [data-theme="dark"] .hero-bg {
+            background:
+                radial-gradient(ellipse 70% 60% at 75% 45%, rgba(228, 64, 3, .13) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 15% 85%, rgba(228, 64, 3, .07) 0%, transparent 55%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+
+        [data-theme="light"] .hero-bg {
+            background:
+                radial-gradient(ellipse 70% 60% at 75% 45%, rgba(228, 64, 3, .07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 15% 85%, rgba(228, 64, 3, .04) 0%, transparent 55%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 56px 56px;
+            opacity: .5;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 5rem 0;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            border: 1px solid var(--border-acc);
+            border-radius: 100px;
+            padding: .4rem 1.1rem;
+            margin-bottom: 1.4rem;
+            animation: fadeUp .8s ease both;
+        }
+
+        .hero-h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--text);
+            margin-bottom: 1.4rem;
+            animation: fadeUp .8s .1s ease both;
+        }
+
+        .hero-h1 span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: .95rem;
+            color: var(--text-sub);
+            max-width: 500px;
+            margin-bottom: 2.2rem;
+            line-height: 1.85;
+            animation: fadeUp .8s .2s ease both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp .8s .3s ease both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            animation: fadeUp .8s .45s ease both;
+        }
+
+        .stat-n {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-l {
+            font-size: .7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: .3rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeLeft .9s .2s ease both;
+        }
+
+        .hero-deco {
+            position: absolute;
+            inset: -12px;
+            border-radius: 32px;
+            border: 1px dashed var(--border-acc);
+            pointer-events: none;
+            animation: spinSlow 18s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--bg3);
+            border: 1px solid var(--border-acc);
+            position: relative;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: .78rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--bg3), var(--bg4));
+        }
+
+        .hero-ph .big {
+            font-size: 3.5rem;
+            opacity: .22;
+        }
+
+        .hero-float {
+            position: absolute;
+            bottom: -18px;
+            left: -18px;
+            background: var(--card);
+            border: 1px solid var(--border-acc);
+            border-radius: 14px;
+            padding: 1rem 1.3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+        }
+
+        .hero-float small {
+            font-size: .65rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .hero-float strong {
+            display: block;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: .1rem;
+        }
+
+        .hero-circle {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 76px;
+            height: 76px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: .57rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.5;
+            color: #fff;
+            box-shadow: 0 8px 28px var(--accent-glow);
+        }
+
+        /* ---- PROFIL ---- */
+        #profil {
+            padding: 6rem 0;
+            background: var(--bg2);
+            position: relative;
+        }
+
+        #profil::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+        }
+
+        .profil-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .profil-img-wrap {
+            position: relative;
+        }
+
+        .profil-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            background: var(--bg3);
+            border: 1px solid var(--border-acc);
+        }
+
+        .profil-ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: .78rem;
+            font-weight: 500;
+        }
+
+        .profil-sq {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: .25;
+        }
+
+        .focus-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .focus-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .focus-card:hover {
+            border-color: var(--border-acc);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 36px var(--accent-glow);
+        }
+
+        .fc-icon {
+            font-size: 2rem;
+            margin-bottom: .7rem;
+        }
+
+        .focus-card h4 {
+            font-size: .87rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: .4rem;
+        }
+
+        .focus-card p {
+            font-size: .74rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .sejarah-card {
+            background: var(--card);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.4rem 1.6rem;
+            margin-top: 2rem;
+        }
+
+        .sejarah-card p {
+            font-size: .88rem;
+            color: var(--text-sub);
+            line-height: 1.8;
+        }
+
+        /* ---- VISI MISI ---- */
+        #visi-misi {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vm-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .vm-card:hover {
+            border-color: var(--border-acc);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 44px var(--accent-glow);
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+        }
+
+        .vm-bg-n {
+            position: absolute;
+            right: 1.5rem;
+            top: .5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: .04;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .vm-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .misi-list {
+            display: flex;
+            flex-direction: column;
+            gap: .85rem;
+        }
+
+        .misi-item {
+            display: flex;
+            gap: .8rem;
+            align-items: flex-start;
+            font-size: .87rem;
+            color: var(--text-sub);
+        }
+
+        .misi-bullet {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            background: var(--accent-glow);
+            border: 1.5px solid var(--border-acc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .63rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        /* ---- DOSEN ---- */
+        #dosen {
+            padding: 6rem 0;
+            background: var(--bg2);
+            position: relative;
+        }
+
+        #dosen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+        }
+
+        .dosen-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .dosen-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .dosen-card:hover {
+            border-color: var(--border-acc);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 44px var(--accent-glow);
+        }
+
+        .dosen-photo {
+            aspect-ratio: 1/1;
+            background: var(--bg3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dosen-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dosen-avatar {
+            font-size: 3.2rem;
+            opacity: .2;
+        }
+
+        .dosen-ph-t {
+            font-size: .65rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .dosen-info {
+            padding: 1.1rem;
+        }
+
+        .dosen-badge {
+            font-size: .6rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            border-radius: 100px;
+            padding: .2rem .7rem;
+            display: inline-block;
+            margin-bottom: .45rem;
+        }
+
+        .dosen-name {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .dosen-exp {
+            font-size: .71rem;
+            color: var(--text-muted);
+            margin-top: .3rem;
+        }
+
+        /* ---- KURIKULUM ---- */
+        #kurikulum {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+
+        .kur-tabs {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .kur-tab {
+            padding: .5rem 1.2rem;
+            border-radius: 50px;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+            background: transparent;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .kur-tab:hover,
+        .kur-tab.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .kur-panel {
+            display: none;
+        }
+
+        .kur-panel.active {
+            display: block;
+            animation: fadeUp .35s ease;
+        }
+
+        .kur-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .85rem;
+        }
+
+        .kur-table th {
+            background: var(--bg3);
+            color: var(--accent);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .9rem 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border-acc);
+        }
+
+        .kur-table td {
+            padding: .85rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-sub);
+        }
+
+        .kur-table tr:hover td {
+            background: var(--accent-glow);
+        }
+
+        .sks-badge {
+            background: var(--accent-glow);
+            border: 1px solid var(--border-acc);
+            border-radius: 6px;
+            padding: .15rem .6rem;
+            font-size: .73rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* ---- GALERI ---- */
+        #galeri {
+            padding: 6rem 0;
+            background: var(--bg2);
+            position: relative;
+        }
+
+        #galeri::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+        }
+
+        .galeri-filter {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .galeri-btn {
+            padding: .45rem 1.1rem;
+            border-radius: 50px;
+            font-size: .77rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+            background: transparent;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .galeri-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .galeri-btn.active {
+            border-color: var(--accent);
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .galeri-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .galeri-item.tall {
+            grid-row: span 2;
+        }
+
+        .galeri-item.wide {
+            grid-column: span 2;
+        }
+
+        .galeri-item:hover {
+            transform: scale(1.02);
+            border-color: var(--border-acc);
+            box-shadow: 0 8px 28px var(--accent-glow);
+        }
+
+        .galeri-thumb {
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .galeri-item.tall .galeri-thumb {
+            aspect-ratio: unset;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .galeri-item.wide .galeri-thumb {
+            aspect-ratio: 16/9;
+        }
+
+        .galeri-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .galeri-ov {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, .85) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+        }
+
+        .galeri-item:hover .galeri-ov {
+            opacity: 1;
+        }
+
+        .galeri-ov span {
+            font-size: .78rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .galeri-ph {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .4rem;
+            color: var(--text-muted);
+            font-size: .7rem;
+            font-weight: 500;
+            opacity: .7;
+        }
+
+        .galeri-ph .pico {
+            font-size: 2rem;
+        }
+
+        .galeri-cat-tag {
+            position: absolute;
+            top: .7rem;
+            left: .7rem;
+            background: rgba(0, 0, 0, .72);
+            border: 1px solid var(--border-acc);
+            border-radius: 100px;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: var(--accent-light);
+            padding: .2rem .75rem;
+            backdrop-filter: blur(6px);
+        }
+
+        [data-theme="light"] .galeri-cat-tag {
+            background: rgba(255, 255, 255, .8);
+        }
+
+        .galeri-empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: none;
+        }
+
+        /* ---- KONTAK ---- */
+        #kontak {
+            padding: 6rem 0;
+            background: var(--bg);
+        }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .kontak-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .kontak-item {
+            display: flex;
+            gap: 1.1rem;
+            align-items: flex-start;
+        }
+
+        .kontak-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-glow);
+            border: 1.5px solid var(--border-acc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .kontak-item:hover .kontak-icon {
+            background: var(--accent);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        .kontak-lbl {
+            font-size: .65rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: .3rem;
+        }
+
+        .kontak-val {
+            font-size: .88rem;
+            color: var(--text-sub);
+        }
+
+        .map-wrap {
+            margin-top: 1.5rem;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--border-acc);
+            height: 230px;
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .kontak-form {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2.5rem;
+        }
+
+        .kontak-form h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 1.6rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: .4rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: .75rem 1rem;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: .86rem;
+            transition: border-color var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-group select option {
+            background: var(--bg3);
+        }
+
+        /* ---- FOOTER ---- */
+        #footer {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .footer-brand p {
+            font-size: .81rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-top: 1rem;
+            max-width: 280px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: .6rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: .55rem;
+        }
+
+        .footer-col ul a {
+            font-size: .8rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent);
+            padding-left: .4rem;
+        }
+
+        .footer-bottom {
+            padding: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: .73rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ---- BACK TO TOP ---- */
+        .btt {
+            position: fixed;
+            bottom: 1.8rem;
+            right: 1.8rem;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 6px 24px var(--accent-glow);
+            transition: var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .btt.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .btt:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px var(--accent-glow);
+        }
+
+        /* ---- DIVIDER ---- */
+        .sec-div {
+            position: relative;
+            text-align: center;
+            padding: 2.5rem 0;
+        }
+
+        .sec-div::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .sec-div span {
+            position: relative;
+            display: inline-block;
+            background: var(--bg2);
+            padding: 0 1.2rem;
+            color: var(--accent);
+            font-size: .95rem;
+        }
+
+        /* ---- ANIMATIONS ---- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeLeft {
+            from {
+                opacity: 0;
+                transform: translateX(32px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .profil-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profil-img-wrap {
+                max-width: 360px;
+            }
+
+            .kontak-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .focus-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .vm-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .galeri-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .galeri-item.tall,
+            .galeri-item.wide {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .dosen-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .galeri-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dosen-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <nav class="nav-inner">
+                <a href="#hero" class="brand">
+                    <div class="logo-box">
+                        <!-- Replace with: <img src="logo-unhas.png" alt="Logo UNHAS"> -->
+                       <span>
+    <img src="logounhas.jpeg" alt="Logo UNHAS">
+</span>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">Teknologi Metalurgi Ekstraksi</span>
+                        <span class="brand-sub2">Fakultas Vokasi · UNHAS</span>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#profil">Tentang Prodi</a></li>
+                    <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+                    <li><a href="#kurikulum">Kurikulum</a></li>
+                    <li><a href="#dosen">Dosen</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak" class="btn btn-acc"
+                            style="padding:.45rem 1.2rem;font-size:.78rem;border-radius:50px;">Kontak</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="theme-btn" id="themeBtn" title="Ganti Tema">
+                        <span class="i-sun">☀️</span><span class="i-moon">🌙</span>
+                    </button>
+                    <button class="hamburger" id="ham" aria-label="Menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </nav>
+            <div class="mobile-nav" id="mobNav">
+                <div class="container">
+                    <a href="#hero" onclick="closeMob()">Beranda</a>
+                    <a href="#profil" onclick="closeMob()">Tentang Prodi</a>
+                    <a href="#visi-misi" onclick="closeMob()">Visi &amp; Misi</a>
+                    <a href="#kurikulum" onclick="closeMob()">Kurikulum</a>
+                    <a href="#dosen" onclick="closeMob()">Dosen</a>
+                    <a href="#galeri" onclick="closeMob()">Galeri</a>
+                    <a href="#kontak" onclick="closeMob()">Kontak</a>
+                    <div class="mob-theme-row">
+                        <span>Ganti Tema (Gelap/Terang)</span>
+                        <button class="theme-btn" id="themeBtn2"><span class="i-sun">☀️</span><span
+                                class="i-moon">🌙</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid-bg"></div>
+        <div class="container">
+            <div class="hero-inner">
+                <div>
+                    <span class="hero-tag">⚗ Program Studi D-III · Fakultas Vokasi UNHAS</span>
+                    <h1 class="hero-h1">Teknologi<br><span>Metalurgi</span><br>Ekstraksi</h1>
+                    <p class="hero-desc">
+                        Program Studi Teknologi Metalurgi Ekstraksi Fakultas Vokasi Universitas Hasanuddin — mencetak
+                        tenaga ahli profesional dalam bidang pengolahan mineral dan metalurgi untuk industri
+                        pertambangan Indonesia.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#profil" class="btn btn-acc">Tentang Prodi →</a>
+                        <a href="#kontak" class="btn btn-out">Hubungi Kami</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div>
+                            <div class="stat-n">3+</div>
+                            <div class="stat-l">Tahun Program</div>
+                        </div>
+                        <div>
+                            <div class="stat-n">15+</div>
+                            <div class="stat-l">Tenaga Dosen</div>
+                        </div>
+                        <div>
+                            <div class="stat-n">3</div>
+                            <div class="stat-l">Bidang Fokus</div>
+                        </div>
+                        <div>
+                            <div class="stat-n">100+</div>
+                            <div class="stat-l">Mahasiswa Aktif</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-deco"></div>
+                    <div class="hero-frame">
+                        <!-- Replace with: <img src="banner-prodi.jpg" alt="Banner TME"> -->
+                        <div class="hero-ph">
+                            <span class="big">🏭</span>
+                            <span><img src="bannerprodi.jpeg" alt="Banner TME"></span>
+                        </div>
+                    </div>
+                    <div class="hero-float">
+                        <small>SAMBUTAN KAPRODI</small>
+                        <strong>"Selamat Datang di TME UNHAS"</strong>
+                    </div>
+                    <div class="hero-circle">UNHAS<br>VOKASI<br>TME</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TICKER ===== -->
+    <div class="ticker-wrap">
+        <div class="ticker-track" id="tickerTrack">
+            <div class="ticker-item"><span>🎓</span><span>Penerimaan Mahasiswa Baru 2025/2026 — Daftar
+                    Sekarang!</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🏭</span><span>Kunjungan Industri ke PT Vale Indonesia — Sorowako,
+                    Sulawesi</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>⚗</span><span>Seminar Nasional Teknologi Metalurgi — Makassar, September
+                    2025</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🤝</span><span>Kerja Sama Industri Pertambangan &amp; Pengolahan
+                    Mineral</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>📋</span><span>Akreditasi Program Studi Teknologi Metalurgi Ekstraksi —
+                    BAN-PT</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>💼</span><span>Lowongan Magang di Perusahaan Mitra Pilihan</span><span
+                    class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🔬</span><span>Workshop Analisis Material &amp; Pengujian Bijih
+                    Mineral</span><span class="ticker-dot"></span></div>
+            <!-- Duplicate for seamless -->
+            <div class="ticker-item"><span>🎓</span><span>Penerimaan Mahasiswa Baru 2025/2026 — Daftar
+                    Sekarang!</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🏭</span><span>Kunjungan Industri ke PT Vale Indonesia — Sorowako,
+                    Sulawesi</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>⚗</span><span>Seminar Nasional Teknologi Metalurgi — Makassar, September
+                    2025</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🤝</span><span>Kerja Sama Industri Pertambangan &amp; Pengolahan
+                    Mineral</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>📋</span><span>Akreditasi Program Studi Teknologi Metalurgi Ekstraksi —
+                    BAN-PT</span><span class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>💼</span><span>Lowongan Magang di Perusahaan Mitra Pilihan</span><span
+                    class="ticker-dot"></span></div>
+            <div class="ticker-item"><span>🔬</span><span>Workshop Analisis Material &amp; Pengujian Bijih
+                    Mineral</span><span class="ticker-dot"></span></div>
+        </div>
+    </div>
+
+    <!-- ===== PROFIL ===== -->
+    <section id="profil">
+        <div class="container">
+            <div class="profil-grid">
+                <div class="profil-img-wrap reveal">
+                    <div class="profil-frame">
+    <div class="profil-ph">
+        <img src="foto-profil.jpeg" alt="Profil Prodi">
+        <span>[ FOTO PROFIL PRODI ]</span>
+    </div>
+</div>
+                    <div class="profil-sq"></div>
+                </div>
+                <div class="reveal">
+                    <span class="section-label">Tentang Program Studi</span>
+                    <h2 class="section-title">Profil Program Studi<br>Metalurgi Ekstraksi</h2>
+                    <div class="acc-line"></div>
+                    <p style="color:var(--text-sub);margin-bottom:1rem;font-size:.92rem;">
+                        Program Studi Teknologi Metalurgi Ekstraksi merupakan bagian dari Fakultas Vokasi Universitas
+                        Hasanuddin yang berfokus pada pendidikan vokasional di bidang metalurgi ekstraksi — ilmu dan
+                        teknologi yang mempelajari cara memisahkan dan memurnikan logam dari bijih atau sumber mineral.
+                    </p>
+                    <p style="color:var(--text-sub);font-size:.92rem;">
+                        Lulusan dipersiapkan untuk siap kerja di industri pertambangan, smelting, dan pengolahan mineral
+                        skala nasional maupun internasional dengan kurikulum berbasis kompetensi industri.
+                    </p>
+                    <div class="sejarah-card">
+                        <p><strong style="color:var(--accent);">Sejarah Singkat —</strong> Program Studi ini berdiri
+                            sebagai bagian dari pengembangan Fakultas Vokasi Universitas Hasanuddin dalam rangka
+                            menjawab kebutuhan tenaga terampil di sektor industri mineral dan pertambangan di Kawasan
+                            Timur Indonesia.</p>
+                    </div>
+                    <div class="focus-cards">
+                        <div class="focus-card">
+                            <div class="fc-icon">🔥</div>
+                            <h4>Pirometalurgi</h4>
+                            <p>Proses ekstraksi logam menggunakan energi panas tinggi dalam tungku dan tanur.</p>
+                        </div>
+                        <div class="focus-card">
+                            <div class="fc-icon">💧</div>
+                            <h4>Hidrometalurgi</h4>
+                            <p>Ekstraksi logam menggunakan pelarut berair dan proses kimia basah.</p>
+                        </div>
+                        <div class="focus-card">
+                            <div class="fc-icon">⚡</div>
+                            <h4>Elektrometalurgi</h4>
+                            <p>Pemurnian dan pengendapan logam menggunakan prinsip elektrokimia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sec-div" style="background:var(--bg2);"><span>⬡ ⬡ ⬡</span></div>
+
+    <!-- ===== VISI MISI ===== -->
+    <section id="visi-misi">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Tujuan Pendidikan</span>
+                <h2 class="section-title">Visi &amp; Misi Program Studi</h2>
+                <div class="acc-line"></div>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card reveal">
+                    <div class="vm-bg-n">V</div>
+                    <h3>🌟 Visi</h3>
+                    <p style="color:var(--text-sub);font-size:.91rem;line-height:1.85;">
+                        Menjadi Program Studi Teknologi Metalurgi Ekstraksi yang unggul, inovatif, dan berdaya saing
+                        tinggi di tingkat nasional dalam menghasilkan lulusan profesional yang berkompeten di bidang
+                        teknologi pengolahan mineral dan metalurgi ekstraksi pada tahun 2030.
+                    </p>
+                </div>
+                <div class="vm-card reveal">
+                    <div class="vm-bg-n">M</div>
+                    <h3>🎯 Misi</h3>
+                    <ul class="misi-list">
+                        <li class="misi-item"><span class="misi-bullet">1</span><span>Menyelenggarakan pendidikan vokasi
+                                berkualitas berbasis kompetensi industri.</span></li>
+                        <li class="misi-item"><span class="misi-bullet">2</span><span>Menghasilkan lulusan profesional
+                                siap kerja di industri pertambangan dan pengolahan mineral.</span></li>
+                        <li class="misi-item"><span class="misi-bullet">3</span><span>Mengembangkan penelitian terapan
+                                di bidang pirometalurgi, hidrometalurgi, dan elektrometalurgi.</span></li>
+                        <li class="misi-item"><span class="misi-bullet">4</span><span>Mendorong inovasi teknologi dan
+                                kerja sama industri untuk pengembangan sektor mineral nasional.</span></li>
+                        <li class="misi-item"><span class="misi-bullet">5</span><span>Menjalin kemitraan strategis
+                                dengan industri pertambangan dan lembaga riset internasional.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DOSEN ===== -->
+    <section id="dosen">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Tenaga Pengajar</span>
+                <h2 class="section-title">Dosen &amp; Staf Program Studi</h2>
+                <div class="acc-line"></div>
+                <p style="color:var(--text-sub);max-width:540px;font-size:.88rem;">Tim pengajar profesional
+                    berpengalaman di bidang metalurgi, pertambangan, dan teknologi mineral.</p>
+            </div>
+            <div class="dosen-grid">
+                <div class="dosen-card reveal">
+    <div class="dosen-photo">
+        <img src="pak-humam.jpeg" alt="Pak Humam">
+        <div class="dosen-ph-t">Pak Humam</div>
+    </div>
+
+    <div class="dosen-info">
+        <span class="dosen-badge">Ketua Prodi</span>
+        <div class="dosen-name">Humam Eddy Prabowo, S.T., M.T.</div>
+        <div class="dosen-exp">Pirometalurgi &amp; Pengolahan Bijih</div>
+    </div>
+</div>
+                <div class="dosen-card reveal">
+    <div class="dosen-photo">
+        <img src="Rahmaniar.jpeg" alt="Rahmaniar">
+        <div class="dosen-ph-t">Rahmaniar</div>
+    </div>
+
+    <div class="dosen-info">
+        <span class="dosen-badge">Dosen</span>
+        <div class="dosen-name">Dr. Rahmaniar Rahman S.T., M.T..</div>
+        <div class="dosen-exp">Pemateri</div>
+    </div>
+</div>
+                <div class="dosen-card reveal">
+    <div class="dosen-photo">
+        <img src="ifdaliah.jpeg" alt="ifdaliah">
+        <div class="dosen-ph-t">ifdaliah</div>
+    </div>
+
+    <div class="dosen-info">
+        <span class="dosen-badge">Dosen</span>
+        <div class="dosen-name">Halilintar Rangga Swara S.T., M.T</div>
+        <div class="dosen-exp">Pemateri</div>
+    </div>
+</div>
+                <div class="dosen-card reveal">
+    <div class="dosen-photo">
+        <img src="rangga.jpeg" alt="rangga">
+        <div class="dosen-ph-t">Rangga</div>
+    </div>
+
+    <div class="dosen-info">
+        <span class="dosen-badge">Dosen</span>
+        <div class="dosen-name">Dr. [Nama Kaprodi], S.T., M.T.</div>
+        <div class="dosen-exp">Pemateri</div>
+    </div>
+</div>
+                <div class="dosen-card reveal">
+                    <div class="dosen-photo">
+                        <div class="dosen-avatar">👤</div>
+                        <div class="dosen-ph-t">[ FOTO ]</div>
+                    </div>
+                    <div class="dosen-info"><span class="dosen-badge">Dosen</span>
+                        <div class="dosen-name">[Nama Dosen 5], S.T., M.T.</div>
+                        <div class="dosen-exp">Teknologi Smelting</div>
+                    </div>
+                </div>
+                <div class="dosen-card reveal">
+                    <div class="dosen-photo">
+                        <div class="dosen-avatar">👤</div>
+                        <div class="dosen-ph-t">[ FOTO ]</div>
+                    </div>
+                    <div class="dosen-info"><span class="dosen-badge"
+                            style="background:rgba(59,130,246,.15);color:#60a5fa;">Staf Lab</span>
+                        <div class="dosen-name">[Nama Staf Lab], A.Md.</div>
+                        <div class="dosen-exp">Laboran Metalurgi &amp; Analisis Material</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KURIKULUM ===== -->
+    <section id="kurikulum">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Struktur Akademik</span>
+                <h2 class="section-title">Kurikulum</h2>
+                <div class="acc-line"></div>
+                <p style="color:var(--text-sub);max-width:580px;font-size:.88rem;">Kurikulum berbasis KKNI Jenjang 5
+                    (D-III) dirancang sesuai kebutuhan industri pertambangan dan metalurgi.</p>
+            </div>
+            <div class="kur-tabs reveal">
+                <button class="kur-tab active" onclick="swTab('s1',this)">Semester 1</button>
+                <button class="kur-tab" onclick="swTab('s2',this)">Semester 2</button>
+                <button class="kur-tab" onclick="swTab('s3',this)">Semester 3</button>
+                <button class="kur-tab" onclick="swTab('s4',this)">Semester 4</button>
+                <button class="kur-tab" onclick="swTab('s5',this)">Semester 5</button>
+                <button class="kur-tab" onclick="swTab('s6',this)">Semester 6</button>
+            </div>
+            <div class="reveal" style="overflow-x:auto;">
+                <div id="s1" class="kur-panel active">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Matematika Terapan</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Kimia Dasar</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Fisika Teknik</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Pengantar Ilmu Metalurgi</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Bahasa Indonesia Teknis</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Bahasa Inggris Teknik</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Keselamatan &amp; Kesehatan Kerja</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="s2" class="kur-panel">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Termodinamika Metalurgi</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Kimia Analitik</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Mineralogi &amp; Petrografi</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Mekanika Fluida</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Gambar Teknik</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Teknik Preparasi Sampel</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Praktikum</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="s3" class="kur-panel">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Pirometalurgi I</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Hidrometalurgi I</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Perpindahan Panas &amp; Massa</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Peralatan Industri Metalurgi</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Korosi dan Perlindungan Material</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Praktikum Pirometalurgi</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Praktikum</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="s4" class="kur-panel">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Pirometalurgi II</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Hidrometalurgi II</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Elektrometalurgi</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Pengolahan Limbah Industri</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Statistik Industri</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Praktikum Hidrometalurgi</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Praktikum</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="s5" class="kur-panel">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Teknologi Smelting &amp; Refining</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Manajemen Industri Pertambangan</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Analisis Mineral &amp; Logam</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Praktikum</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Teknologi Pengolahan Nikel</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Praktikum Elektrometalurgi</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Praktikum</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Kerja Praktek Industri</td>
+                                <td><span class="sks-badge">3 SKS</span></td>
+                                <td>Magang</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="s6" class="kur-panel">
+                    <table class="kur-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Ket</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Proyek Akhir / Tugas Akhir</td>
+                                <td><span class="sks-badge">6 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Etika Profesi &amp; Kewirausahaan</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Seminar Industri</td>
+                                <td><span class="sks-badge">2 SKS</span></td>
+                                <td>Wajib</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sec-div" style="background:var(--bg2);"><span>⬡ ⬡ ⬡</span></div>
+
+    <!-- ===== GALERI ===== -->
+<section id="galeri">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-label">Dokumentasi Kegiatan</span>
+            <h2 class="section-title">Galeri</h2>
+            <div class="acc-line"></div>
+        </div>
+
+        <div class="galeri-filter reveal">
+            <button class="galeri-btn active" data-filter="semua">Semua</button>
+            <button class="galeri-btn" data-filter="magang">Magang</button>
+            <button class="galeri-btn" data-filter="kunjungan">Kunjungan Industri</button>
+            <button class="galeri-btn" data-filter="organisasi">Organisasi</button>
+            <button class="galeri-btn" data-filter="laboratorium">Laboratorium</button>
+        </div>
+
+        <div class="galeri-grid reveal" id="gGrid">
+
+            <!-- Kunjungan -->
+            <div class="galeri-item tall" data-cat="kunjungan">
+                <div class="galeri-thumb">
+                    <img src="kunjungan-industri.jpeg" alt="Kunjungan Industri">
+                    <div class="galeri-ov">
+                        <span>Kunjungan PT Vale Indonesia</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Kunjungan Industri</span>
+            </div>
+
+            <!-- Laboratorium -->
+            <div class="galeri-item" data-cat="laboratorium">
+                <div class="galeri-thumb">
+                    <img src="labolatorium.jpeg" alt="Praktikum Laboratorium">
+                    <div class="galeri-ov">
+                        <span>Praktikum Pirometalurgi</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Laboratorium</span>
+            </div>
+
+            <!-- Organisasi -->
+            <div class="galeri-item" data-cat="organisasi">
+                <div class="galeri-thumb">
+                    <img src="organisasi.jpeg" alt="Kegiatan Organisasi">
+                    <div class="galeri-ov">
+                        <span>Kegiatan Himpunan Mahasiswa</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Organisasi</span>
+            </div>
+
+            <!-- Kerjasama -->
+            <div class="galeri-item wide" data-cat="kunjungan">
+                <div class="galeri-thumb">
+                    <img src="kerjasama.jpeg" alt="Kerjasama Industri">
+                    <div class="galeri-ov">
+                        <span>MoU Kerja Sama Industri Pertambangan</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Kerjasama</span>
+            </div>
+
+            <!-- Magang -->
+            <div class="galeri-item" data-cat="magang">
+                <div class="galeri-thumb">
+                    <img src="magang.jpeg" alt="Magang Mahasiswa">
+                    <div class="galeri-ov">
+                        <span>Magang Mahasiswa Angkatan 2022</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Magang</span>
+            </div>
+
+            <!-- Akademik -->
+            <div class="galeri-item" data-cat="organisasi">
+                <div class="galeri-thumb">
+                    <img src="akademik.jpeg" alt="Kegiatan Akademik">
+                    <div class="galeri-ov">
+                        <span>Wisuda Lulusan TME UNHAS</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Akademik</span>
+            </div>
+
+            <!-- Magang 2 -->
+            <div class="galeri-item" data-cat="magang">
+                <div class="galeri-thumb">
+                    <img src="magangdua.jpeg" alt="Magang Industri">
+                    <div class="galeri-ov">
+                        <span>Magang di PT Freeport Indonesia</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Magang</span>
+            </div>
+
+            <!-- Laboratorium 2 -->
+            <div class="galeri-item" data-cat="laboratorium">
+                <div class="galeri-thumb">
+                    <img src="labolatoriumdua.jpeg" alt="Analisis Mineral">
+                    <div class="galeri-ov">
+                        <span>Analisis Kimia Bijih Mineral</span>
+                    </div>
+                </div>
+                <span class="galeri-cat-tag">Laboratorium</span>
+            </div>
+
+            <div class="galeri-empty" id="gEmpty">Tidak ada foto untuk kategori ini.</div>
+
+        </div>
+    </div>
+</section>
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Hubungi Kami</span>
+                <h2 class="section-title">Kontak &amp; Lokasi</h2>
+                <div class="acc-line"></div>
+            </div>
+            <div class="kontak-grid">
+                <div class="kontak-info reveal">
+                    <div class="kontak-item">
+                        <div class="kontak-icon">📍</div>
+                        <div>
+                            <span class="kontak-lbl">Alamat</span>
+                            <span class="kontak-val">Gedung Fakultas Vokasi, Universitas Hasanuddin<br>Jl. Perintis
+                                Kemerdekaan KM. 10, Tamalanrea<br>Makassar, Sulawesi Selatan 90245</span>
+                        </div>
+                    </div>
+                    <div class="kontak-item">
+                        <div class="kontak-icon">📞</div>
+                        <div><span class="kontak-lbl">Telepon</span><span class="kontak-val">(0411) 123-4567</span>
+                        </div>
+                    </div>
+                    <div class="kontak-item">
+                        <div class="kontak-icon">✉️</div>
+                        <div><span class="kontak-lbl">Email</span><span
+                                class="kontak-val">metalurgi.vokasi@unhas.ac.id</span></div>
+                    </div>
+                    <div class="kontak-item">
+                        <div class="kontak-icon">🕐</div>
+                        <div><span class="kontak-lbl">Jam Operasional</span><span class="kontak-val">Senin – Jumat:
+                                08.00 – 16.00 WITA</span></div>
+                    </div>
+                    <!-- GOOGLE MAPS EMBED UNHAS -->
+                    <div class="map-wrap">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.547!2d119.48486!3d-5.13319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbee3b4d8dc8da1%3A0x6e4dab29eb38e7f6!2sUniversitas%20Hasanuddin!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokasi Universitas Hasanuddin Makassar">
+                        </iframe>
+                    </div>
+                    <a href="https://maps.app.goo.gl/GYdF8mbYwtRVUETy7" target="_blank" rel="noopener"
+                        class="btn btn-out"
+                        style="width:100%;justify-content:center;border-radius:10px;margin-top:.5rem;">
+                        📍 Buka di Google Maps →
+                    </a>
+                </div>
+                <div class="kontak-form reveal">
+                    <h3>Kirim Pesan</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Nama Anda" />
+                        </div>
+                        <div class="form-group"><label>Email</label><input type="email"
+                                placeholder="email@contoh.com" /></div>
+                    </div>
+                    <div class="form-group"><label>No. Telepon</label><input type="tel" placeholder="08xx-xxxx-xxxx" />
+                    </div>
+                    <div class="form-group">
+                        <label>Keperluan</label>
+                        <select>
+                            <option value="">Pilih keperluan...</option>
+                            <option>Informasi Penerimaan Mahasiswa</option>
+                            <option>Kerja Sama Industri</option>
+                            <option>Magang / Rekrutmen</option>
+                            <option>Akademik &amp; Kurikulum</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Pesan</label><textarea
+                            placeholder="Tuliskan pesan Anda..."></textarea></div>
+                    <button class="btn btn-acc" style="width:100%;justify-content:center;border-radius:10px;"
+                        id="sendBtn" onclick="sendMsg()">Kirim Pesan →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <div class="logo-box"><span class="logo-ph">LOGO<br>UNHAS</span></div>
+                        <div class="brand-text">
+                            <span class="brand-name">Metalurgi Ekstraksi</span>
+                            <span class="brand-sub2">Fakultas Vokasi · UNHAS</span>
+                        </div>
+                    </div>
+                    <p>Program Studi D-III Teknologi Metalurgi Ekstraksi — mencetak lulusan profesional dan inovatif di
+                        bidang pengolahan mineral Indonesia.</p>
+                    <div class="footer-socials">
+                        <div class="social-btn" title="Instagram">📷</div>
+                        <div class="social-btn" title="YouTube">▶</div>
+                        <div class="social-btn" title="LinkedIn">💼</div>
+                        <div class="social-btn" title="Facebook">📘</div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#hero">Beranda</a></li>
+                        <li><a href="#profil">Profil Prodi</a></li>
+                        <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+                        <li><a href="#kurikulum">Kurikulum</a></li>
+                        <li><a href="#dosen">Dosen</a></li>
+                        <li><a href="#galeri">Galeri</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Akses Cepat</h4>
+                    <ul>
+                        <li><a href="#">Repositori UNHAS</a></li>
+                        <li><a href="#">SISTER Akademik</a></li>
+                        <li><a href="#">E-Learning</a></li>
+                        <li><a href="#">Jurnal Vokasi</a></li>
+                        <li><a href="#">Lowongan Magang</a></li>
+                        <li><a href="#">PPDB Online</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="#">📍 Tamalanrea, Makassar</a></li>
+                        <li><a href="#">📞 (0411) 123-4567</a></li>
+                        <li><a href="#">✉️ metalurgi.vokasi@unhas.ac.id</a></li>
+                        <li><a href="#">🌐 vokasi.unhas.ac.id</a></li>
+                    </ul>
+                    <div
+                        style="margin-top:1.2rem;padding:.9rem;background:var(--accent-glow);border:1px solid var(--border-acc);border-radius:var(--radius);">
+                        <p style="font-size:.68rem;color:var(--text-muted);font-weight:700;letter-spacing:.1em;">
+                            AKREDITASI PROGRAM STUDI</p>
+                        <p
+                            style="font-size:1.1rem;font-family:'Montserrat',sans-serif;font-weight:900;color:var(--accent);margin-top:.25rem;">
+                            BAN-PT</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 <span>Program Studi Teknologi Metalurgi Ekstraksi</span> — Fakultas Vokasi, Universitas
+                    Hasanuddin.</p>
+                <p>Dibuat dengan <span>♥</span> untuk kemajuan industri mineral Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+    <script>
+        /* THEME */
+        function setTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('tme-theme', t); }
+        function toggleTheme() { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+        const savedTheme = localStorage.getItem('tme-theme'); if (savedTheme) setTheme(savedTheme);
+        document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+        document.getElementById('themeBtn2').addEventListener('click', toggleTheme);
+
+        /* HEADER SCROLL */
+        const hdr = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            hdr.classList.toggle('scrolled', window.scrollY > 60);
+            document.getElementById('btt').classList.toggle('visible', window.scrollY > 400);
+        });
+
+        /* HAMBURGER */
+        const ham = document.getElementById('ham');
+        const mobN = document.getElementById('mobNav');
+        ham.addEventListener('click', () => { ham.classList.toggle('open'); mobN.classList.toggle('open'); });
+        function closeMob() { ham.classList.remove('open'); mobN.classList.remove('open'); }
+
+        /* SCROLL REVEAL */
+        const reveals = document.querySelectorAll('.reveal');
+        const revObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => revObs.observe(el));
+
+        /* ACTIVE NAV */
+        const secs = document.querySelectorAll('section[id]');
+        const navAs = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+            navAs.forEach(a => { a.classList.toggle('active-link', a.getAttribute('href') === '#' + cur); });
+        });
+
+        /* KURIKULUM TABS */
+        function swTab(id, btn) {
+            document.querySelectorAll('.kur-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.kur-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        /* GALERI FILTER - FUNGSIONAL */
+        const gItems = document.querySelectorAll('.galeri-item[data-cat]');
+        const gEmpty = document.getElementById('gEmpty');
+
+        document.querySelectorAll('.galeri-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.galeri-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                let count = 0;
+                gItems.forEach(item => {
+                    const show = filter === 'semua' || item.getAttribute('data-cat') === filter;
+                    item.style.display = show ? '' : 'none';
+                    if (show) count++;
+                });
+                gEmpty.style.display = count === 0 ? 'block' : 'none';
+            });
+        });
+
+        /* FORM SUBMIT */
+        function sendMsg() {
+            const btn = document.getElementById('sendBtn');
+            btn.textContent = '✓ Pesan Berhasil Terkirim!';
+            btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+            btn.style.boxShadow = '0 4px 20px rgba(34,197,94,.3)';
+            setTimeout(() => {
+                btn.textContent = 'Kirim Pesan →';
+                btn.style.background = '';
+                btn.style.boxShadow = '';
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
